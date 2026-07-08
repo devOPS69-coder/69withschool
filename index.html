@@ -10,6 +10,14 @@
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
 
+        :root {
+            /* Precise height variables to avoid overlapping layout shifts */
+            --header-h-desktop: 75px;
+            --header-h-mobile: 60px;
+            --panel-h-desktop: 52px;
+            --panel-h-mobile: 48px;
+        }
+
         * {
             margin: 0;
             padding: 0;
@@ -24,17 +32,18 @@
             overflow-x: hidden;
         }
 
-        /* Premium Gradient Header */
         header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 20px 8%;
+            padding: 0 8%;
             background: rgba(15, 23, 42, 0.95);
             backdrop-filter: blur(12px);
             position: fixed;
+            height: var(--header-h-desktop);
             width: 100%;
             top: 0;
+            left: 0;
             z-index: 1000;
             border-bottom: 1px solid rgba(255, 255, 255, 0.08);
         }
@@ -43,10 +52,16 @@
             font-size: 24px;
             font-weight: 700;
             letter-spacing: 0.5px;
+            white-space: nowrap; /* Prevent ugly double-line text wrap */
         }
 
         .logo span {
             color: #38bdf8; /* Sharp Neon Blue */
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
         }
 
         nav .cta-btn {
@@ -57,6 +72,7 @@
             text-decoration: none;
             font-weight: 600;
             transition: 0.3s ease;
+            white-space: nowrap;
         }
 
         nav .cta-btn:hover {
@@ -70,37 +86,41 @@
             margin-right: 25px;
             font-size: 0.95rem;
             transition: 0.2s;
+            white-space: nowrap;
         }
 
         nav a:hover {
             color: #38bdf8;
         }
 
-        /* STICKY QUICK SERVICES PANEL */
+        /* FIXED QUICK NAVIGATION PANEL */
         .quick-services-panel {
             position: fixed;
-            top: 75px; /* Sits tight right under the header */
+            top: var(--header-h-desktop); /* Perfectly sits tight below desktop header */
             left: 0;
             width: 100%;
+            height: var(--panel-h-desktop);
             background: rgba(30, 41, 59, 0.9);
             backdrop-filter: blur(8px);
             border-bottom: 1px solid rgba(56, 189, 248, 0.15);
             z-index: 999;
-            padding: 10px 8%;
+            padding: 0 8%;
             display: flex;
             align-items: center;
             justify-content: space-between;
             overflow-x: auto;
             white-space: nowrap;
             gap: 15px;
+            -webkit-overflow-scrolling: touch; /* Butter-smooth native iOS/Android swipe */
         }
 
+        /* Modern hidden scrollbars for clean UI screen space */
         .quick-services-panel::-webkit-scrollbar {
-            height: 4px;
+            display: none;
         }
-        .quick-services-panel::-webkit-scrollbar-thumb {
-            background: #38bdf8;
-            border-radius: 10px;
+        .quick-services-panel {
+            -ms-overflow-style: none;  /* IE and Edge */
+            scrollbar-width: none;  /* Firefox */
         }
 
         .panel-title {
@@ -110,6 +130,9 @@
             color: #38bdf8;
             letter-spacing: 1px;
             margin-right: 15px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
         }
 
         .panel-links {
@@ -140,14 +163,15 @@
 
         /* Hero Hub */
         .hero {
-            height: 80vh;
+            min-height: 75vh;
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
             text-align: center;
-            padding: 0 20px;
-            margin-top: 120px; /* Offset adjusted for sticky panel */
+            padding: 40px 20px;
+            /* Sum of header + speed panel height + padding to avoid overlapping the hero title */
+            margin-top: calc(var(--header-h-desktop) + var(--panel-h-desktop) + 20px); 
             background: radial-gradient(circle at center, rgba(56, 189, 248, 0.1) 0%, transparent 65%);
         }
 
@@ -316,13 +340,74 @@
             font-size: 0.9rem;
         }
 
-        /* Mobile Optimization */
+        /* MOBILE VIEWPORT FIXES - ZERO WRAP CONFLICTS */
         @media (max-width: 768px) {
-            .hero h1 { font-size: 2.4rem; }
-            .hero p { font-size: 1.1rem; }
-            header { padding: 15px 5%; }
-            .quick-services-panel { top: 65px; padding: 10px 5%; }
-            .services { padding: 60px 5%; }
+            header {
+                height: var(--header-h-mobile);
+                padding: 0 5%;
+            }
+
+            .logo {
+                font-size: 19px; /* Compact & clean branding logo space */
+            }
+
+            nav a {
+                display: none; /* Hide standard "Services" text link as Speed Panel has direct navigation buttons */
+            }
+
+            nav .cta-btn {
+                padding: 8px 16px;
+                font-size: 0.85rem;
+                border-radius: 6px;
+            }
+
+            /* Responsive button layout optimization */
+            .now-word {
+                display: none; /* Turn 'Get Help Now' into 'Get Help' on small displays to save viewport space */
+            }
+
+            /* Shift the sticky panel exactly below the lower header block height */
+            .quick-services-panel {
+                top: var(--header-h-mobile);
+                height: var(--panel-h-mobile);
+                padding: 0 5%;
+                gap: 10px;
+            }
+
+            .panel-title {
+                font-size: 0.75rem;
+                margin-right: 5px;
+            }
+
+            .panel-btn {
+                padding: 5px 12px;
+                font-size: 0.75rem;
+            }
+
+            /* Re-calibrate hero positioning constraints */
+            .hero {
+                margin-top: calc(var(--header-h-mobile) + var(--panel-h-mobile) + 15px);
+                min-height: auto;
+                padding: 60px 20px;
+            }
+
+            .hero h1 {
+                font-size: 2.3rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+                line-height: 1.6;
+                margin-bottom: 30px;
+            }
+
+            .services {
+                padding: 40px 5%;
+            }
+
+            .services h2 {
+                font-size: 2rem;
+            }
         }
     </style>
 </head>
@@ -333,7 +418,9 @@
         <div class="logo">Dev<span>Ash</span> Studio</div>
         <nav>
             <a href="#services">Services</a>
-            <a href="https://wa.me/91XXXXXXXXXX?text=Hi,%20I%20need%20help%20with%20a%20project%20or%20performance%20tweak." target="_blank" class="cta-btn">Get Help Now</a>
+            <a href="https://wa.me/91XXXXXXXXXX?text=Hi,%20I%20need%20help%20with%20a%20project%20or%20performance%20tweak." target="_blank" class="cta-btn">
+                Get Help <span class="now-word">Now</span>
+            </a>
         </nav>
     </header>
 
@@ -350,7 +437,7 @@
         </div>
     </div>
 
-    <!-- Hero Hub Section - UPDATED TO FRIENDLY CASUAL TEXT FOR TEENAGERS -->
+    <!-- Hero Hub Section -->
     <section class="hero">
         <h1>hello TEENS! , HAVE <span>ISSUE?</span></h1>
         <p>we have options for your most stressful problems—whether it is copy-pasting complex practical reports, preparing clean ready-to-print project PDFs, organizing fitness files, or fixing persistent in-game frame lags. go ahead and explore them!</p>
