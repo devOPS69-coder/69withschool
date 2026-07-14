@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DevAsh | Your Ultimate Project & Performance Partner</title>
+    <title>SchoolLifeMods | Your Ultimate Project & Performance Partner</title>
     <!-- Font awesome for premium icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght=300;400;500;600;700&display=swap');
 
         :root {
             /* Precise height variables to avoid overlapping layout shifts */
@@ -91,6 +91,21 @@
 
         nav a:hover {
             color: #38bdf8;
+        }
+
+        /* Instagram link styling with native glowing gradient on hover */
+        nav .insta-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: 0.3s;
+        }
+
+        nav .insta-link:hover {
+            background: -webkit-linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 10px rgba(220, 39, 67, 0.2);
         }
 
         /* FIXED QUICK NAVIGATION PANEL */
@@ -342,6 +357,28 @@
             padding: 50px;
             color: #64748b;
             font-size: 0.9rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .footer-socials {
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .footer-socials a {
+            color: #94a3b8;
+            font-size: 1.5rem;
+            transition: 0.3s;
+        }
+
+        .footer-socials a.footer-insta:hover {
+            color: #ff007f;
+        }
+
+        .footer-socials a.footer-wa:hover {
+            color: #25d366;
         }
 
         /* MOBILE VIEWPORT FIXES - ZERO WRAP CONFLICTS */
@@ -356,7 +393,17 @@
             }
 
             nav a {
-                display: none; /* Hide standard "Services" text link as Speed Panel has direct navigation buttons */
+                display: none; /* Hide standard links to prioritize space */
+            }
+
+            /* Make sure the custom Instagram icon is still visible but compact on mobile next to CTA */
+            nav .insta-link {
+                display: inline-flex;
+                margin-right: 15px;
+                font-size: 1.2rem;
+            }
+            nav .insta-link span {
+                display: none; /* Hide the word 'Instagram' on mobile view to save room */
             }
 
             nav .cta-btn {
@@ -419,10 +466,14 @@
 
     <!-- Header / Navbar -->
     <header>
-        <div class="logo">Dev<span>Ash</span> Studio</div>
+        <div class="logo">SchoolLife<span>Mods</span></div>
         <nav>
             <a href="#services">Services</a>
-            <a href="https://wa.me/91XXXXXXXXXX?text=Hi,%20I%20need%20help%20with%20a%20project%20or%20performance%20tweak." target="_blank" class="cta-btn">
+            <!-- Instagram Link inside Header -->
+            <a href="https://instagram.com/SchoolLifeMods" target="_blank" class="insta-link">
+                <i class="fab fa-instagram"></i> <span>Instagram</span>
+            </a>
+            <a href="https://wa.me/917042882471?text=Hi,%20I%20need%20help%20with%20a%20project%20or%20performance%20tweak." target="_blank" class="cta-btn">
                 Get Help <span class="now-word">Now</span>
             </a>
         </nav>
@@ -445,7 +496,7 @@
     <!-- Hero Hub Section -->
     <section class="hero">
         <h1>hello TEENS! , HAVE <span>ISSUE?</span></h1>
-        <p>we have options for your most stressful problems—whether it is copy-pasting complex practical reports, preparing clean ready-to-print project PDFs, organizing fitness files, or fixing persistent in-game frame lags. go ahead and explore them!</p>
+        <p>we have options for your most stressful problems—whether it is copy-pasting complex practical reports, preparing clean ready-to-print project PDFs, organizing fitness files, or fixing persistent in-game frame lags. go ahead and explore them!<br> get help on WHATSAPP or INSTAGRAM</p>
         <a href="#services" class="scroll-btn">Explore Services <i class="fas fa-arrow-down"></i></a>
     </section>
 
@@ -462,7 +513,7 @@
                 <h3>Hand-Written File Support</h3>
                 <p>Don't waste hours researching content or drawings for your practical files. Get ready-made text, fully-solved questions, and clear structural formats for easy copying.</p>
                 <div class="tags"><span>Class 9-12</span><span>Acknowledgments</span><span>Practical Files</span></div>
-                <a href="https://wa.me/91XXXXXXXXXX?text=Hi,%20I%20need%20content/data%20for%20my%20Handwritten%20Project." target="_blank" class="buy-btn">Get Content <i class="fab fa-whatsapp"></i></a>
+                <a href="https://wa.me/917042882471?text=Hi,%20I%20need%20content/data%20for%20my%20Handwritten%20Project." target="_blank" class="buy-btn">Get Content <i class="fab fa-whatsapp"></i></a>
             </div>
 
             <!-- Service 2: Ready-to-Print Files -->
@@ -471,7 +522,7 @@
                 <h3>Ready-to-Print Projects</h3>
                 <p>Need a beautiful, fully typed project report or file? We generate ready-made PDFs with premium cover pages, indexes, and full content. Just download and print!</p>
                 <div class="tags"><span>All Streams</span><span>PDF Formats</span><span>Viva Ready</span></div>
-                <a href="https://wa.me/91XXXXXXXXXX?text=Hi,%20I%20need%20a%20Ready-to-Print%20Project%20PDF." target="_blank" class="buy-btn">Order PDF <i class="fab fa-whatsapp"></i></a>
+                <a href="https://wa.me/917042882471?text=Hi,%20I%20need%20a%20Ready-to-Print%20Project%20PDF." target="_blank" class="buy-btn">Order PDF <i class="fab fa-whatsapp"></i></a>
             </div>
 
             <!-- SERVICE 3: DEVICE & GAMING OPTIMIZATION -->
@@ -480,7 +531,7 @@
                 <h3>Device & Gaming Tweaking</h3>
                 <p>Constant FPS drops, random lag, or system client crashes in high-fidelity games? Get direct config tuning scripts, graphics optimizations, and professional client support overrides.</p>
                 <div class="tags"><span>FPS Boost</span><span>Lag Fixes</span><span>System Overrides</span></div>
-                <a href="https://wa.me/91XXXXXXXXXX?text=Hi,%20I%20need%20help%20optimizing%20my%20device%20or%20fixing%20game%20lags." target="_blank" class="buy-btn" style="background: #00a8ff;">Optimize Setup <i class="fab fa-whatsapp"></i></a>
+                <a href="https://wa.me/917042882471?text=Hi,%20I%20need%20help%20optimizing%20my%20device%20or%20fixing%20game%20lags." target="_blank" class="buy-btn" style="background: #00a8ff;">Optimize Setup <i class="fab fa-whatsapp"></i></a>
             </div>
 
             <!-- SERVICE 4: LAB MANUALS DATA CALIBRATION -->
@@ -489,16 +540,16 @@
                 <h3>CBSE Lab Manual Analytics</h3>
                 <p>Stuck completing complex chemistry or physics logs? Get fully calculated table observations data metrics, flawless graph parameters, and cross-verified internal checklists.</p>
                 <div class="tags"><span>Observations Data</span><span>Graph Plots</span><span>PCM / PCB</span></div>
-                <a href="https://wa.me/91XXXXXXXXXX?text=Hi,%20I%20need%20completed%20observation%20tables%20or%20graph%20data%20for%20Lab%20Manuals." target="_blank" class="buy-btn" style="background: #9c27b0;">Get Lab Data <i class="fab fa-whatsapp"></i></a>
+                <a href="https://wa.me/917042882471?text=Hi,%20I%20need%20completed%20observation%20tables%20or%20graph%20data%20for%20Lab%20Manuals." target="_blank" class="buy-btn" style="background: #9c27b0;">Get Lab Data <i class="fab fa-whatsapp"></i></a>
             </div>
 
             <!-- Service 5: Fitness & Gym Coaching -->
             <div class="card fitness-card" id="gym-fit">
                 <div class="card-icon"><i class="fas fa-dumbbell"></i></div>
-                <h3>Fitness & Gym Coaching</h3>
+                <h3>Gym & Supplement Guide</h3>
                 <p>Get custom calisthenics workout paths, mass gainer routine configurations, and structured gym files. Perfect for physical education logs or personal body training charts.</p>
                 <div class="tags"><span>Calisthenics</span><span>Gym Routines</span><span>P.E. Files</span></div>
-                <a href="https://wa.me/91XXXXXXXXXX?text=Hi,%20I%20need%20a%20Custom%20Fitness%20or%20Gym%20Routine%20Plan." target="_blank" class="buy-btn" style="background: #e67e22;">Get Routine <i class="fab fa-whatsapp"></i></a>
+                <a href="https://wa.me/917042882471?text=Hi,%20I%20need%20a%20Custom%20Fitness%20or%20Gym%20Routine%20Plan." target="_blank" class="buy-btn" style="background: #e67e22;">Get Routine <i class="fab fa-whatsapp"></i></a>
             </div>
 
             <!-- Service 6: Portfolios for Models -->
@@ -507,7 +558,7 @@
                 <h3>Portfolios & Model Layouts</h3>
                 <p>Need help planning charts, or structured portfolios for working models? Get step-by-step design layouts and material guides.</p>
                 <div class="tags"><span>Creative</span><span>Layout Plans</span><span>Portfolio</span></div>
-                <a href="https://wa.me/91XXXXXXXXXX?text=Hi,%20I%20need%20help%20with%20Model%20layouts%20or%20Portfolios." target="_blank" class="buy-btn">Design Layout <i class="fab fa-whatsapp"></i></a>
+                <a href="https://wa.me/917042882471?text=Hi,%20I%20need%20help%20with%20Model%20layouts%20or%20Portfolios." target="_blank" class="buy-btn">Design Layout <i class="fab fa-whatsapp"></i></a>
             </div>
 
             <!-- SERVICE 7: THUMBNAILS & VIDEO EDITS -->
@@ -516,7 +567,7 @@
                 <h3>Thumbnails & Video Edits</h3>
                 <p>Want to grow your YouTube channel, Instagram Reels, or gaming montage? Get high-CTR thumbnails, smooth jump cuts, aesthetic color grading, and trend-matching templates designed for high audience retention.</p>
                 <div class="tags"><span>High CTR</span><span>Reels & Shorts</span><span>Montages</span></div>
-                <a href="https://wa.me/91XXXXXXXXXX?text=Hi,%20I%20need%20help%20with%20Thumbnails%20or%20Video%20Editing." target="_blank" class="buy-btn" style="background: #ff007f;">Get Edits <i class="fab fa-whatsapp"></i></a>
+                <a href="https://wa.me/917042882471?text=Hi,%20I%20need%20help%20with%20Thumbnails%20or%20Video%20Editing." target="_blank" class="buy-btn" style="background: #ff007f;">Get Edits <i class="fab fa-whatsapp"></i></a>
             </div>
 
         </div>
@@ -530,7 +581,11 @@
 
     <!-- Footer -->
     <footer>
-        <p>&copy; 2026 DevAsh Project & Performance Studio. Custom Solutions for Smart Students.</p>
+        <div class="footer-socials">
+            <a href="https://instagram.com/SchoolLifeMods" target="_blank" class="footer-insta" title="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="https://wa.me/917042882471" target="_blank" class="footer-wa" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+        </div>
+        <p>&copy; 2026 SchoolLifeMods Project & Performance Studio. Custom Solutions for Smart Students.</p>
     </footer>
 
 </body>
